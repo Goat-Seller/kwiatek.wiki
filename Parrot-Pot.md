@@ -1,5 +1,8 @@
 # Parrot Pot - Rozwiązania Rynkowe
 
+<img width="722" height="450" alt="parrot-pot" src="https://github.com/user-attachments/assets/1bb78efa-2530-4f05-9d61-7f8a0df79eb1" />
+
+
 ## Opis systemu
 **Parrot Pot** to autonomiczny system do uprawy roślin, wyposażony w profesjonalne czujniki i aktywny układ nawadniania. Analizuje on potrzeby konkretnego gatunku rośliny na podstawie obszernej bazy danych, dostarczając wodę oraz instrukcje pielęgnacyjne bezpośrednio na Twój smartfon, zapewniając optymalne warunki wzrostu.
 
