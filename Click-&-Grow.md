@@ -1,5 +1,7 @@
 # Click & Grow - Rozwiązania Rynkowe
 
+<img width="1000" height="1000" alt="751212_1482650" src="https://github.com/user-attachments/assets/56434abd-04b2-459d-a42a-9a552d471e70" />
+
 ## Opis systemu
 Komercyjny system **„Plug and Play”** przeznaczony do w pełni zautomatyzowanej uprawy roślin wewnątrz pomieszczeń. Jest to rozwiązanie idealne dla osób ceniących prostotę obsługi oraz nowoczesny, minimalistyczny design w swoim domu lub biurze.
 
