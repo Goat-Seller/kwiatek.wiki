@@ -23,7 +23,7 @@ Projekt ma na celu stworzenie zintegrowanego systemu (aplikacji) do zarządzania
 ### 2.4. Interfejs Programistyczny (API)
 * **Obsługa komend**: Możliwość sterowania systemem poprzez wpisywanie komend tekstowych wywołujących określone funkcjonalności (np. `water_plant(id, level)`, `set_temp(value)`).
 
-## 3. Wymagania Techniczne i Przechowywanie Danych
+## 3. Wymagania Techniczne i Przechowywanie Danych (opcjonalne)
 
 ### 3.1. Persystencja Stanu
 * **Zapis do pliku**: Aktualny stan aplikacji (lista roślin, parametry, ustawienia) musi być przechowywany w zewnętrznym pliku (np. JSON, CSV lub XML).
