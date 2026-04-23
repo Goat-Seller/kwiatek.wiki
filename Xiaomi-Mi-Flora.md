@@ -1,5 +1,7 @@
 # Xiaomi Mi Flora - Rozwiązania Rynkowe
 
+<img width="1000" height="1000" alt="xiaomi-xiaomi-mi-flower-care-plant-sensor" src="https://github.com/user-attachments/assets/20515205-af60-4f0a-a336-9e354cb1d756" />
+
 ## Opis systemu
 **Xiaomi Mi Flora** to inteligentny monitor kondycji roślin, który w czasie rzeczywistym analizuje parametry gleby i otoczenia. Dzięki integracji z potężną bazą danych (ponad 3000 gatunków), urządzenie podpowiada, czego dokładnie potrzebuje Twoja roślina, przesyłając powiadomienia prosto na Twój smartfon.
 
