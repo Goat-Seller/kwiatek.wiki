@@ -1,5 +1,6 @@
-Docelowy schemat bazy danych:
+Docelowy wygląd bazy dancyh:
 
+```json
 {
   "system_info": {
     "wersja_bazy": "1.0",
