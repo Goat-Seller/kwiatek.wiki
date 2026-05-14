@@ -27,6 +27,7 @@ Dane przechowywane są w łatwym do edycji formacie tekstowym, co umożliwia mod
   "czas_podlewania_s": 1,
   "ostatnie_podlanie": "2026-05-14 08:40"
 }
+```
 
 ## ⚙️ Interfejs i Komendy (Panel Sterowania)
 Z poziomu konsoli użytkownik ma dostęp do interfejsu, który w pętli obsługuje następujące komendy wpisywane ze standardowego wejścia:
