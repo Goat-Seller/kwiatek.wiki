@@ -29,7 +29,7 @@ Dane przechowywane są w łatwym do edycji formacie tekstowym, co umożliwia mod
 }
 ```
 
-## ⚙️ Interfejs i Komendy (Panel Sterowania)
+## Interfejs i Komendy (Panel Sterowania)
 Z poziomu konsoli użytkownik ma dostęp do interfejsu, który w pętli obsługuje następujące komendy wpisywane ze standardowego wejścia:
 
 * **`lista`** – Wyświetla wszystkie dostępne w bazie rośliny wraz z ich unikalnymi identyfikatorami.
