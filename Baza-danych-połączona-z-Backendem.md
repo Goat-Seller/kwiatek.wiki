@@ -36,3 +36,5 @@ Z poziomu konsoli użytkownik ma dostęp do interfejsu, który w pętli obsługu
 * **`info <id>`** – Wypisuje szczegółowe parametry wybranej rośliny, włączając w to datę i godzinę ostatniego podlania.
 * **`podlej <id>`** – Symuluje uruchomienie pompy wodnej na określony dla danego gatunku czas. Odczytuje aktualny czas systemowy komputera i nadpisuje go w obiekcie jako czas podlania.
 * **`wyjscie`** – Bezpieczne zakończenie działania programu. Automatycznie wywołuje funkcję zapisu (`zapiszDoPliku()`), nadpisując plik `baza.json` nowymi danymi, co zapewnia pełną persystencję (trwałość) danych po restarcie aplikacji.
+
+<img width="578" height="580" alt="image" src="https://github.com/user-attachments/assets/e35bef98-f10e-4358-8560-a647da7a19ba" />
