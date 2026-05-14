@@ -27,3 +27,11 @@ Dane przechowywane są w łatwym do edycji formacie tekstowym, co umożliwia mod
   "czas_podlewania_s": 1,
   "ostatnie_podlanie": "2026-05-14 08:40"
 }
+
+## ⚙️ Interfejs i Komendy (Panel Sterowania)
+Z poziomu konsoli użytkownik ma dostęp do interfejsu, który w pętli obsługuje następujące komendy wpisywane ze standardowego wejścia:
+
+* **`lista`** – Wyświetla wszystkie dostępne w bazie rośliny wraz z ich unikalnymi identyfikatorami.
+* **`info <id>`** – Wypisuje szczegółowe parametry wybranej rośliny, włączając w to datę i godzinę ostatniego podlania.
+* **`podlej <id>`** – Symuluje uruchomienie pompy wodnej na określony dla danego gatunku czas. Odczytuje aktualny czas systemowy komputera i nadpisuje go w obiekcie jako czas podlania.
+* **`wyjscie`** – Bezpieczne zakończenie działania programu. Automatycznie wywołuje funkcję zapisu (`zapiszDoPliku()`), nadpisując plik `baza.json` nowymi danymi, co zapewnia pełną persystencję (trwałość) danych po restarcie aplikacji.
