@@ -12,7 +12,6 @@ Projekt ma na celu stworzenie zintegrowanego systemu (aplikacji) do zarządzania
 ### 2.2. Monitoring i Wizualizacja
 * **Parametry czasu rzeczywistego**: Wyświetlanie aktualnych wartości:
     * Temperatury otoczenia.
-    * Wilgotności otoczenia.
     * Wilgotności gleby dla każdej rośliny.
 * **Interfejs Graficzny (GUI)**: Czytelna prezentacja danych w oknie aplikacji, zapewniająca intuicyjną nawigację.
 
