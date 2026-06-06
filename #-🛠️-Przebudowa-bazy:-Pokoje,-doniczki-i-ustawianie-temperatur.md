@@ -1,5 +1,3 @@
-# 🛠️ Przebudowa bazy: Pokoje, doniczki i ustawianie temperatur
-
 Krótkie podsumowanie ostatnich zmian na naszej gałęzi. Zrobiliśmy porządek z zarządzaniem pamięcią, zabezpieczyliśmy plik JSON i dodaliśmy obsługę temperatur dla całego systemu smart-home.
 
 ## 🌡️ 1. Ustawianie i śledzenie temperatur
