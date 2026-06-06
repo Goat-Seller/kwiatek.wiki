@@ -1,23 +1,23 @@
-Poniższa dokumentacja podsumowuje kluczowe zmiany wprowadzone w silniku naszej aplikacji. Głównym celem było stworzenie w pełni relacyjnej bazy danych z zapisem do pliku `.json`, wyeliminowanie błędów pamięci oraz zbudowanie interaktywnego panelu sterowania.
+Krótkie podsumowanie tego, co pozmienialiśmy w kodzie. Zrobiliśmy porządek z zarządzaniem pamięcią i poprawiliśmy zapis do JSON-a, dzięki czemu program działa stabilnie, ogarnia relacje między obiektami i przestał się crashować.
 
-## 🧠 1. Nowa architektura pamięci (Wskaźniki)
-Aby zapobiec krytycznym błędom pamięci (tzw. *Pointer Invalidation*), które powodowały crashowanie aplikacji (`abort()`) podczas dodawania nowych roślin, zmieniliśmy całkowicie sposób zarządzania pamięcią:
-* **Wektory wskaźników:** Listy w klasie `BazaRoslin` przechowują teraz wskaźniki (`std::vector<TGatunek*>`, `std::vector<TDoniczka*>`, `std::vector<TPomieszczenie*>`), a nie kopie obiektów.
-* **Twarda alokacja:** Tworzenie nowych obiektów odbywa się za pomocą operatora `new`, co daje im stały i niezmienny adres na stercie (heap).
-* **Destruktor:** Dodano `~BazaRoslin()`, który sprząta pamięć przy zamykaniu programu, eliminując wycieki pamięci (memory leaks).
-* **Fix Linkera:** Naprawiono błąd kompilacji `LNK2019` poprzez dopisanie logiki `TDoniczka::znajdzDoniczke` oraz twardej deklaracji statycznego wektora `rejestrDoniczek`.
+## 🧠 1. Nowy system pamięci (Wskaźniki)
+Zamiast wrzucać całe obiekty do list (co powodowało błędy typu `abort()` przy dodawaniu nowych roślin), przeszliśmy w pełni na wskaźniki.
+* **Listy na wskaźnikach:** Nasze wektory w klasie `BazaRoslin` trzymają teraz same adresy w pamięci (np. `std::vector<TDoniczka*>`).
+* **Operator new:** Tworzymy obiekty za pomocą `new`. Dzięki temu mają swoje stałe miejsce w pamięci i wektor ich przypadkiem nie nadpisze.
+* **Czyszczenie pamięci:** Żeby nie było wycieków, dodaliśmy destruktor `~BazaRoslin()`, który usuwa obiekty z pamięci RAM przy zamykaniu programu.
+* Załataliśmy też błąd z linkerem (`LNK2019`) dorzucając brakujące ciało funkcji i deklarację dla `rejestrDoniczek`.
 
-## 🗄️ 2. Obsługa bazy JSON (Relacje i Edge Case'y)
-System zapisu i odczytu (`nlohmann::json`) obsługuje teraz pełne relacje: Pokoje zawierają listę Doniczek, a Doniczki odwołują się do wspólnych definicji Gatunków.
-* **Odporność na "puste pokoje":** Naprawiono błąd `Assertion failed`. System przy zapisie wymusza tworzenie pustej tablicy (nawet jeśli nie ma w niej kwiatków: `temp["doniczki"] = json::array();`), a przy wczytywaniu aplikacja weryfikuje bezpieczeństwo klucza (`if (p.contains("doniczki"))`).
-* **Standard UTF-8:** Aplikacja akceptuje wyłącznie nowoczesny format UTF-8. **Zasada inżynierska zespołu:** W nazwach zmiennych i tworzonych obiektów (kwiatków, pokoi) kategorycznie **nie używamy polskich znaków** (np. wpisujemy *Mieta*, a nie *Mięta*). Unikamy w ten sposób wyjątków i zacinania się biblioteki JSON.
+## 🗄️ 2. Zapis i odczyt z pliku JSON
+System korzysta z biblioteki `nlohmann::json` i w końcu ogarnia, że obiekty są ze sobą powiązane (doniczka "wie", jakiego jest gatunku, a pokój "wie", jakie ma doniczki).
+* **Naprawa pustych pokoi:** Program wywalał się (błąd `Assertion failed`), kiedy próbowaliśmy odczytać pokój, w którym nie było żadnych roślin. Teraz przy zapisie program sam wymusza wstawienie pustych nawiasów `[]` do pliku, a przy odczycie najpierw sprawdza, czy klucz w ogóle istnieje.
+* **Brak polskich znaków:** Ważna zasada na przyszłość (zwłaszcza przy spinaniu z mikrokontrolerami) – kategorycznie nie używamy polskich znaków w nazwach wpisywanych do konsoli (np. wpisujemy *Mieta*, a nie *Mięta*). Nasza konsola Windowsa gryzie się z biblioteką JSON (która wymaga czystego UTF-8) i program się od tego zawiesza.
 
-## 🪴 3. Dynamiczne zarządzanie przestrzenią
-Klasa `TPomieszczenie` zyskała nowe narzędzia do zarządzania swoimi doniczkami:
-* `dodajDoniczkePoNazwie(string nazwa)` – przypina wskaźnik doniczki do danego pokoju.
-* `usunDoniczkePoNazwie(string nazwa)` – bezpiecznie usuwa powiązanie wskaźnika z pokoju.
-* `wyswietlZawartosc()` – generuje szczegółowy, czytelny raport pokoju w konsoli.
+## 🪴 3. Zarządzanie roślinami w pokojach
+Dodaliśmy do klasy `TPomieszczenie` proste funkcje, żeby pokój sam zarządzał tym, co w nim stoi:
+* `dodajDoniczkePoNazwie()` – wstawia doniczkę do pokoju.
+* `usunDoniczkePoNazwie()` – wyrzuca doniczkę z pokoju.
+* `wyswietlZawartosc()` – wyrzuca w konsoli fajne, czytelne podsumowanie tego, jakie kwiatki stoją w danym pomieszczeniu.
 
-## 🎛️ 4. Interaktywny Panel Sterowania
-Kod testowy z obiektami "na sztywno" w `Main.cpp` został zastąpiony w pełni interaktywnym menu tekstowym, opartym na pętli `while` i komendach wejściowych `std::cin`.
-Dostępne akcje pozwalają na dodawanie gatunków, pokoi oraz doniczek z poziomu klawiatury. Każda poprawnie wykonana akcja wykonuje **natychmiastowy zrzut zmienionych danych do pliku JSON**, co skutecznie zabezpiecza stan systemu na wypadek awarii zasilania.
+## 🎛️ 4. Menu w konsoli (Panel Sterowania)
+Wywaliliśmy rośliny dodane "na sztywno" w pliku `Main.cpp`. Zamiast tego zrobiliśmy prostą pętlę w konsoli.
+Teraz po odpaleniu programu mamy zwykłe menu tekstowe, w którym z klawiatury możemy dodawać gatunki, tworzyć pokoje i stawiać w nich doniczki. Co najważniejsze, po każdej komendzie program **od razu nadpisuje plik `.json`**, więc nawet jak wyłączymy go "z palca", żadne dane nam nie uciekną.
