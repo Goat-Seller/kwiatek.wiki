@@ -1,23 +1,26 @@
-Krótkie podsumowanie tego, co pozmienialiśmy w kodzie. Zrobiliśmy porządek z zarządzaniem pamięcią i poprawiliśmy zapis do JSON-a, dzięki czemu program działa stabilnie, ogarnia relacje między obiektami i przestał się crashować.
+# 🛠️ Przebudowa bazy: Pokoje, doniczki i ustawianie temperatur
 
-## 🧠 1. Nowy system pamięci (Wskaźniki)
-Zamiast wrzucać całe obiekty do list (co powodowało błędy typu `abort()` przy dodawaniu nowych roślin), przeszliśmy w pełni na wskaźniki.
-* **Listy na wskaźnikach:** Nasze wektory w klasie `BazaRoslin` trzymają teraz same adresy w pamięci (np. `std::vector<TDoniczka*>`).
-* **Operator new:** Tworzymy obiekty za pomocą `new`. Dzięki temu mają swoje stałe miejsce w pamięci i wektor ich przypadkiem nie nadpisze.
-* **Czyszczenie pamięci:** Żeby nie było wycieków, dodaliśmy destruktor `~BazaRoslin()`, który usuwa obiekty z pamięci RAM przy zamykaniu programu.
-* Załataliśmy też błąd z linkerem (`LNK2019`) dorzucając brakujące ciało funkcji i deklarację dla `rejestrDoniczek`.
+Krótkie podsumowanie ostatnich zmian na naszej gałęzi. Zrobiliśmy porządek z zarządzaniem pamięcią, zabezpieczyliśmy plik JSON i dodaliśmy obsługę temperatur dla całego systemu smart-home.
 
-## 🗄️ 2. Zapis i odczyt z pliku JSON
-System korzysta z biblioteki `nlohmann::json` i w końcu ogarnia, że obiekty są ze sobą powiązane (doniczka "wie", jakiego jest gatunku, a pokój "wie", jakie ma doniczki).
-* **Naprawa pustych pokoi:** Program wywalał się (błąd `Assertion failed`), kiedy próbowaliśmy odczytać pokój, w którym nie było żadnych roślin. Teraz przy zapisie program sam wymusza wstawienie pustych nawiasów `[]` do pliku, a przy odczycie najpierw sprawdza, czy klucz w ogóle istnieje.
-* **Brak polskich znaków:** Ważna zasada na przyszłość (zwłaszcza przy spinaniu z mikrokontrolerami) – kategorycznie nie używamy polskich znaków w nazwach wpisywanych do konsoli (np. wpisujemy *Mieta*, a nie *Mięta*). Nasza konsola Windowsa gryzie się z biblioteką JSON (która wymaga czystego UTF-8) i program się od tego zawiesza.
+## 🌡️ 1. Ustawianie i śledzenie temperatur
+System od teraz bierze pod uwagę parametry termiczne otoczenia:
+* **Gatunki:** Przy tworzeniu nowego gatunku rośliny definiujemy jej **docelową temperaturę** (oraz minimalną wilgotność), w jakiej powinna przebywać.
+* **Pokoje:** Każde nowo utworzone pomieszczenie dostaje swoją **temperaturę początkową**.
+Dzięki temu w przyszłości łatwo porównamy, czy warunki w danym pokoju (np. w Sypialni gdzie jest 19°C) są odpowiednie dla przypisanej do niego doniczki.
 
-## 🪴 3. Zarządzanie roślinami w pokojach
-Dodaliśmy do klasy `TPomieszczenie` proste funkcje, żeby pokój sam zarządzał tym, co w nim stoi:
-* `dodajDoniczkePoNazwie()` – wstawia doniczkę do pokoju.
-* `usunDoniczkePoNazwie()` – wyrzuca doniczkę z pokoju.
-* `wyswietlZawartosc()` – wyrzuca w konsoli fajne, czytelne podsumowanie tego, jakie kwiatki stoją w danym pomieszczeniu.
+## 🧠 2. Nowy system pamięci (Koniec crashy)
+Wyrzuciliśmy płaskie listy i zrobiliśmy wszystko na wskaźnikach (z użyciem operatora `new`). 
+* Obiekty nie zmieniają już swojego adresu w pamięci, więc program przestał się wywalać (błąd `abort`) przy dodawaniu nowych roślin. 
+* Załataliśmy wycieki pamięci dodając destruktor czyszczący RAM przy wyjściu z programu.
 
-## 🎛️ 4. Menu w konsoli (Panel Sterowania)
-Wywaliliśmy rośliny dodane "na sztywno" w pliku `Main.cpp`. Zamiast tego zrobiliśmy prostą pętlę w konsoli.
-Teraz po odpaleniu programu mamy zwykłe menu tekstowe, w którym z klawiatury możemy dodawać gatunki, tworzyć pokoje i stawiać w nich doniczki. Co najważniejsze, po każdej komendzie program **od razu nadpisuje plik `.json`**, więc nawet jak wyłączymy go "z palca", żadne dane nam nie uciekną.
+## 🗄️ 3. Zabezpieczenie plików JSON
+Program wywalał się, kiedy próbował wczytać pokój, w którym nie było żadnych doniczek. 
+* **Fix pustych pokoi:** Zabezpieczyliśmy to – przy zapisie program sam wymusza utworzenie pustej listy, a przy wczytywaniu sprawdza, czy klucz w ogóle istnieje.
+* **Zasada UTF-8:** Kategorycznie **nie używamy polskich znaków** w konsoli (np. wpisujemy `Mieta`, a nie `Mięta`). Ogonki psują bibliotekę JSON i blokują program.
+
+## 🪴 4. Logika przypisywania doniczek
+Pokój sam teraz potrafi zarządzać przestrzenią. Używamy prostych komend, żeby "wstawić" doniczkę do pokoju, "usunąć" ją stamtąd, albo wygenerować szybki raport w konsoli pokazujący, co aktualnie tam stoi.
+
+## 🎛️ 5. Interaktywne menu z klawiatury
+Wywaliliśmy dodawanie roślin "na sztywno" w kodzie. Od teraz mamy w konsoli pętlę z 7 głównymi komendami, które po prostu wpisujemy z klawiatury (np. `1` żeby dodać gatunek, `4` żeby przypisać doniczkę do pokoju, `6` żeby sprawdzić stan pokoju). 
+Każda akcja w menu **natychmiast nadpisuje plik bazy danych**, więc nasze zmiany są w 100% bezpieczne nawet przy nagłym zamknięciu.
