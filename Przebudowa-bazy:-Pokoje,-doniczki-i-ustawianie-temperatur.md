@@ -6,7 +6,7 @@ System od teraz bierze pod uwagę parametry termiczne otoczenia:
 * **Pokoje:** Każde nowo utworzone pomieszczenie dostaje swoją **temperaturę początkową**.
 Dzięki temu w przyszłości łatwo porównamy, czy warunki w danym pokoju (np. w Sypialni gdzie jest 19°C) są odpowiednie dla przypisanej do niego doniczki.
 
-## 🧠 2. Nowy system pamięci (Koniec crashy)
+## 🧠 2. Nowy system pamięci
 Wyrzuciliśmy płaskie listy i zrobiliśmy wszystko na wskaźnikach (z użyciem operatora `new`). 
 * Obiekty nie zmieniają już swojego adresu w pamięci, więc program przestał się wywalać (błąd `abort`) przy dodawaniu nowych roślin. 
 * Załataliśmy wycieki pamięci dodając destruktor czyszczący RAM przy wyjściu z programu.
