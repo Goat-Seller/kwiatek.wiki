@@ -17,6 +17,7 @@ Program wywalał się, kiedy próbował wczytać pokój, w którym nie było ża
 * **Zasada UTF-8:** Kategorycznie **nie używamy polskich znaków** w konsoli (np. wpisujemy `Mieta`, a nie `Mięta`). Ogonki psują bibliotekę JSON i blokują program.
 
 **Tak wygląda struktura naszego pliku z bazą danych:**
+
 <img width="479" height="643" alt="image" src="https://github.com/user-attachments/assets/537236b3-5ccd-4374-9848-edfdba17ca23" />
 
 ## 🪴 4. Logika przypisywania doniczek
