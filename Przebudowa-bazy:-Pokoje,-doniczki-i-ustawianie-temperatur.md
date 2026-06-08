@@ -2,7 +2,7 @@
 
 ## 🌡️ 1. Ustawianie i śledzenie temperatur
 System od teraz bierze pod uwagę parametry termiczne otoczenia:
-* **Gatunki:** Przy tworzeniu nowego gatunku rośliny definiujemy jej **docelową temperaturę** (oraz minimalną wilgotność), w jakiej powinna przebywać.
+* **Gatunki:** Przy tworzeniu nowego gatunku rośliny definiujemy jej **docelową temperaturę oraz minimalną wilgotność**, w jakiej powinna przebywać.
 * **Pokoje:** Każde nowo utworzone pomieszczenie dostaje swoją **temperaturę początkową**.
 Dzięki temu w przyszłości łatwo porównamy, czy warunki w danym pokoju (np. w Sypialni gdzie jest 19°C) są odpowiednie dla przypisanej do niego doniczki.
 
