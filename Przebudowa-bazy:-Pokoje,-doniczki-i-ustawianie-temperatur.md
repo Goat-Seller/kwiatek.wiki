@@ -8,6 +8,7 @@ Dzięki temu w przyszłości łatwo porównamy, czy warunki w danym pokoju (np. 
 
 ## 🧠 2. Nowy system pamięci
 Wyrzuciliśmy płaskie listy i zrobiliśmy wszystko na wskaźnikach (z użyciem operatora `new`). 
+**Problem i rozwiązanie:** Zwykłe wektory przy braku pojemności przenosiły obiekty w inne miejsce w pamięci, co psuło stare adresy i awaryjnie wyłączało aplikację. Użyliśmy twardej alokacji, dzięki czemu obiekty mają stałe miejsce na stercie, a wektor przechowuje jedynie ich niezmienne wskaźniki.
 * Obiekty nie zmieniają już swojego adresu w pamięci, więc program przestał się wywalać (błąd `abort`) przy dodawaniu nowych roślin. 
 * Załataliśmy wycieki pamięci dodając destruktor czyszczący RAM przy wyjściu z programu.
 
