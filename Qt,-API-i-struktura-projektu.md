@@ -1,8 +1,8 @@
-# Architektura integracji warstwy logicznej (C++) z interfejsem użytkownika (Qt/QML)
+# Architektura integracji warstwy logicznej (C++) z GUI (Qt/QML)
 
 ## 1. Topologia warstw i przepływ sterowania (Flow aplikacji)
 
-System został podzielony na trzy główne komponenty komunikujące się jednokierunkowo, co minimalizuje sprzężenie kodu.
+System jest podzielony na trzy główne komponenty komunikujące się jednokierunkowo, co minimalizuje sprzężenie kodu.
 
 ### A. Backend: Abstrakcja Logiki (Czysty C++)
 Klasy takie jak `TDoniczka` i `TGatunek` operują wyłącznie w domenie standardowej biblioteki C++ (`<string>`, wektory). Hermetyzuje ona stan obiektu oraz logikę proceduralną.
@@ -16,6 +16,8 @@ Obiekty typu `DoniczkaWrapper` dziedziczą po `QObject` i pełni rolę pomostu p
 
 ### C. Frontend: Warstwa Prezentacji (QML)
 Plik `main.qml` deklaruje interfejs graficzny. Parametry wyświetlania są dynamicznie bindowane (ang. *property binding*) z eksponowanymi zmiennymi kontrolera (np. `text: "Wilgotność: " + DoniczkaController.aktualnaWilgotnosc + "%"`).
+
+
 
 ---
 
