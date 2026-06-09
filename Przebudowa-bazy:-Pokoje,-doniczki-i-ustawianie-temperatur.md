@@ -74,3 +74,9 @@ Wprowadziliśmy mechanizmy zabezpieczające przed błędami przy ręcznym wpisyw
 * **Blokada znaków tekstowych:** System automatycznie wyłapuje sytuacje, w których zamiast liczby wpisano litery lub ciąg znaków.
 * **Ponowienie próby:** W przypadku podania błędnych danych program nie crashuje, lecz informuje o błędzie i prosi o ponowne wpisanie wartości.
 * **Wymuszony format:** Wymagamy precyzyjnego formatu wejściowego. Parametry klimatyczne muszą być podane jako liczba zmiennoprzecinkowa z jednym miejscem po kropce (np. `10.2`).
+
+## ⚙️ 7. Klasa BazaRoslin (Główny silnik systemu)
+Plik `BazaRoslin.cpp` pełni rolę centralnego zarządcy całej aplikacji. Odpowiada za bezpośrednią komunikację między obiektami w pamięci RAM a plikiem JSON:
+* **Automatyczna synchronizacja:** Każda zmiana w systemie (np. funkcje `dodaj...` oraz `usun...`) automatycznie na samym końcu wywołuje metodę `zapiszDoPliku()`, co gwarantuje pełne bezpieczeństwo danych.
+* **Odbudowywanie relacji:** Funkcja `wczytajZPliku()` nie tylko czyta suchy tekst, ale w locie od nowa "zszywa" wskaźniki – łączy wczytane doniczki z odpowiednimi gatunkami oraz umieszcza je z powrotem we właściwych pokojach.
+* **Głębokie usuwanie:** Metody takie jak `usunDoniczkeZSystemu()` dbają o to, żeby usunięcie rośliny najpierw wypięło ją z przypisanego pokoju, a dopiero potem fizycznie zniszczyło z pamięci i pliku, całkowicie zapobiegając powstawaniu martwych wskaźników.
