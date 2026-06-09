@@ -25,14 +25,18 @@ Program wywalał się, kiedy próbował wczytać pokój, w którym nie było ża
 Pokój sam teraz potrafi zarządzać przestrzenią. Używamy prostych komend, żeby "wstawić" doniczkę do pokoju, "usunąć" ją stamtąd, albo wygenerować szybki raport w konsoli pokazujący, co aktualnie tam stoi.
 
 ## 🎛️ 5. Interaktywne menu z klawiatury
-Wywaliliśmy dodawanie roślin "na sztywno" w kodzie. Od teraz mamy w konsoli pętlę z 7 głównymi komendami, które po prostu wpisujemy z klawiatury (np. `1` żeby dodać gatunek, `4` żeby przypisać doniczkę do pokoju, `6` żeby sprawdzić stan pokoju). 
-Każda akcja w menu **natychmiast nadpisuje plik bazy danych**, więc nasze zmiany są w 100% bezpieczne nawet przy nagłym zamknięciu.
+Wywaliliśmy dodawanie roślin "na sztywno" w kodzie. Od teraz mamy w konsoli pętlę z 12 głównymi komendami, które po prostu wpisujemy z klawiatury. Każda akcja w menu **natychmiast nadpisuje plik bazy danych**, więc nasze zmiany są w 100% bezpieczne nawet przy nagłym zamknięciu.
 
 **Lista dostępnych komend w systemie:**
 1. **`dodaj_gatunek`** – Tworzy nowy wzorzec rośliny z przypisanymi parametrami.
-2. **`dodaj_pokoj`** – Tworzy pomieszczenie z określoną temperaturą.
-3. **`dodaj_doniczke`** – Tworzy nową doniczkę i paruje ją z istniejącym gatunkiem.
-4. **`przypisz_doniczke`** – Wstawia fizycznie doniczkę do wybranego pokoju.
-5. **`usun_z_pokoju`** – Usuwa doniczkę z danego pomieszczenia.
-6. **`info_pokoj`** – Zwraca raport o pokoju (temperatura i obecne w nim doniczki).
-7. **`wyjscie`** – Zapisuje wszystko do pliku i zamyka system.
+2. **`dodaj_doniczke`** – Tworzy nową doniczkę i paruje ją z istniejącym gatunkiem.
+3. **`usun_doniczke`** – Całkowicie usuwa fizyczną doniczkę z bazy danych.
+4. **`status_doniczki`** – Wyświetla szczegóły konkretnej rośliny (w tym status podlewania).
+5. **`dodaj_pokoj`** – Tworzy nowe pomieszczenie z określoną temperaturą początkową.
+6. **`usun_pokoj`** – Trwale usuwa pomieszczenie z systemu.
+7. **`przypisz_doniczke`** – Wstawia fizycznie doniczkę do wybranego pokoju.
+8. **`usun_z_pokoju`** – Usuwa doniczkę z danego pomieszczenia.
+9. **`info_pokoj`** – Zwraca raport o pokoju (temperatura i obecne w nim doniczki).
+10. **`podlej`** – Aktualizuje datę/status nawodnienia dla wybranej doniczki.
+11. **`reguluj_termostat`** – Zmienia zadaną temperaturę w konkretnym pomieszczeniu.
+12. **`wyjscie`** – Zapisuje wszystko do pliku, czyści pamięć i zamyka system.
