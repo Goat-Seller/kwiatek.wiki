@@ -1,4 +1,4 @@
-# 🛠️ Przebudowa bazy: Pokoje, doniczki i ustawianie temperatur
+# 🛠️ Dokumentacja techniczna: Baza danych i logika systemu roślin
 
 ## 🌡️ 1. Ustawianie i śledzenie temperatur
 System od teraz bierze pod uwagę parametry termiczne otoczenia:
