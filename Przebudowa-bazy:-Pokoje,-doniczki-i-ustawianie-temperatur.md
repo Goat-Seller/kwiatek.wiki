@@ -18,7 +18,7 @@ Program wywalał się, kiedy próbował wczytać pokój, w którym nie było ża
 * **Zasada UTF-8:** Kategorycznie **nie używamy polskich znaków** w konsoli (np. wpisujemy `Mieta`, a nie `Mięta`). Ogonki psują bibliotekę JSON i blokują program.
 
 **Tak wygląda struktura naszego pliku z bazą danych:**
-
+```json
 {
     "system_info": {
         "ostatnia_aktualizacja": "2026-06-09 09:00:00"
@@ -48,7 +48,7 @@ Program wywalał się, kiedy próbował wczytać pokój, w którym nie było ża
         }
     ]
 }
-
+```
 ## 🪴 4. Logika przypisywania doniczek
 Pokój sam teraz potrafi zarządzać przestrzenią. Używamy prostych komend, żeby "wstawić" doniczkę do pokoju, "usunąć" ją stamtąd, albo wygenerować szybki raport w konsoli pokazujący, co aktualnie tam stoi.
 
