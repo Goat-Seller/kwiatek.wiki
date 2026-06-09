@@ -68,3 +68,9 @@ Wywaliliśmy dodawanie roślin "na sztywno" w kodzie. Od teraz mamy w konsoli p�
 10. **`podlej`** – Aktualizuje datę/status nawodnienia dla wybranej doniczki.
 11. **`reguluj_termostat`** – Zmienia zadaną temperaturę w konkretnym pomieszczeniu.
 12. **`wyjscie`** – Zapisuje wszystko do pliku, czyści pamięć i zamyka system.
+
+## 🛡️ 6. Walidacja danych wejściowych (Odporność na błędy)
+Wprowadziliśmy mechanizmy zabezpieczające przed błędami przy ręcznym wpisywaniu parametrów (takich jak temperatura i wilgotność):
+* **Blokada znaków tekstowych:** System automatycznie wyłapuje sytuacje, w których zamiast liczby wpisano litery lub ciąg znaków.
+* **Ponowienie próby:** W przypadku podania błędnych danych program nie crashuje, lecz informuje o błędzie i prosi o ponowne wpisanie wartości.
+* **Wymuszony format:** Wymagamy precyzyjnego formatu wejściowego. Parametry klimatyczne muszą być podane jako liczba zmiennoprzecinkowa z jednym miejscem po kropce (np. `10.2`).
