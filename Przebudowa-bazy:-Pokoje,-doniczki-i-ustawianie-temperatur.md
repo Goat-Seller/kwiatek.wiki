@@ -19,7 +19,35 @@ Program wywalał się, kiedy próbował wczytać pokój, w którym nie było ża
 
 **Tak wygląda struktura naszego pliku z bazą danych:**
 
-<img width="479" height="643" alt="image" src="https://github.com/user-attachments/assets/537236b3-5ccd-4374-9848-edfdba17ca23" />
+{
+    "system_info": {
+        "ostatnia_aktualizacja": "2026-06-09 09:00:00"
+    },
+    "gatunki": [
+        {
+            "nazwa": "fikus",
+            "min_wilgotnosc": 45.0,
+            "temp_docelowa": 20.0
+        }
+    ],
+    "doniczki": [
+        {
+            "nazwa_doniczki": "fikus_tv",
+            "gatunek": "fikus",
+            "aktualna_wilgotnosc": 26.1,
+            "ostatnie_podlanie": "2026-06-05 15:39:10"
+        }
+    ],
+    "pomieszczenia": [
+        {
+            "nazwa_pomieszczenia": "salon",
+            "temperatura": 20.0,
+            "doniczki": [
+                "fikus_tv"
+            ]
+        }
+    ]
+}
 
 ## 🪴 4. Logika przypisywania doniczek
 Pokój sam teraz potrafi zarządzać przestrzenią. Używamy prostych komend, żeby "wstawić" doniczkę do pokoju, "usunąć" ją stamtąd, albo wygenerować szybki raport w konsoli pokazujący, co aktualnie tam stoi.
