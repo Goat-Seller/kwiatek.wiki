@@ -1,34 +1,45 @@
 # Architektura integracji warstwy logicznej (C++) z GUI (Qt/QML)
 
-## 1. Topologia warstw i przepływ sterowania (Flow aplikacji)
+## Topologia warstw i przepływ sterowania (Flow aplikacji)
 
-System jest podzielony na trzy główne komponenty komunikujące się jednokierunkowo, co minimalizuje sprzężenie kodu.
+System jest podzielony na dwa główne komponenty.
 
-### A. Backend: Abstrakcja Logiki (Czysty C++)
+###  Backend: Abstrakcja Logiki (Czysty C++)
 Klasy takie jak `TDoniczka` i `TGatunek` operują wyłącznie w domenie standardowej biblioteki C++ (`<string>`, wektory). Hermetyzuje ona stan obiektu oraz logikę proceduralną.
 Backend jest niezależny od pozostałych części kodu więc może być kompilowany osobno jako biblioteka statyczna.
 
-### B. Middleware: Warstwa Adaptacyjna
-Obiekty typu `DoniczkaWrapper` dziedziczą po `QObject` i pełni rolę pomostu pomiędzy systemem meta-obiektów Qt (MOC) a natywnym obiektem C++.
-* **Kompozycja:** Wrapper przechowuje wskaźnik na instancję klasy bazowej `TDoniczka* m_doniczka`.
-* **Ekspozycja metod (Q_INVOKABLE):** Metody takie jak `podlej()` lub `aktualizujCzujniki()` są rejestrowane w systemie meta-obiektów, co pozwala na ich asynchroniczne wywoływanie bezpośrednio z silnika JavaScript/QML.
-* **Hermetyzacja właściwości (Q_PROPERTY):** Makro to definiuje interfejs odczytu (np. `READ getWilgotnosc`) oraz mechanizm notyfikacji (`NOTIFY wilgotnoscChanged`) wymagany do prawidłowego działania reaktywnych interfejsów QML.
-
-### C. Frontend: Warstwa Prezentacji (QML)
-Plik `main.qml` deklaruje interfejs graficzny. Parametry wyświetlania są dynamicznie bindowane (ang. *property binding*) z eksponowanymi zmiennymi kontrolera (np. `text: "Wilgotność: " + DoniczkaController.aktualnaWilgotnosc + "%"`).
-
-
+### Frontend: Warstwa Interfesju graficznego (QML)
+Pliki `.qml` oraz wrapper-y, które odpowiednio deklarują interfejs graficzny oraz łączą i tłumaczą Funkcje logiki C++ na metody Qt. 
 
 ---
+## Główne pliki startowe
 
-## 2. Inicjalizacja i wstrzykiwanie zależności (Dependency Injection)
+### Main.cpp - Uruchamia silnik Qt, nadaje domyślny styl aplikacji oraz inicializuje globalny obiekt `SystemController`, dzięki któremu Qt ma dostęp do backendu.
 
-W cyklu życia aplikacji (zdefiniowanym w `Main.cpp`), proces integracji przebiega następująco:
-1. **Instancjacja statyczna:** Tworzony jest obiekt domeny `TDoniczka`.
-2. **Deklaracja Wrappera:** Instancja bazowa jest przekazywana do konstruktora `DoniczkaWrapper` poprzez wskaźnik.
-3. **Rejestracja w kontekście:** Za pomocą metody `engine.rootContext()->setContextProperty("DoniczkaController", &uiDoniczka);`, obiekt wrappera jest wstrzykiwany globalnie do maszyny stanów QML pod stałym identyfikatorem. 
+### main.qml - Główna rama aplikacji. Działa jako router przełączający się miedzy widokami aplikacji.
 
-## 3. Mechanizm obustronnej komunikacji
+### qml.qrc - Plik zasobów. Załącza pliki qml bezpośrednio do pliku wykonawczego.
+
+## Pliki widoków i inne komponenty
+W aplikacji znajdziemy 3 pliki widoków:
+
+### MainHubView.qml - Ekran główny z dynamicznie wygenerowaną siatką pokoi.
+
+### RoomDetailView.qml - Widok doniczek wpokoju.
+
+### SpeciesManagementView - Widok zarządzania gatunkami.
+
+### RoomTile.qml i DoniczkaTile.qml - Mniejsze powtarzalne elementy aplikacji
+
+#### Pliki qml odpowiadają za tworzenie szablony i definiowanie wartsty wizualnej naszego projketu, troche jak kod css.
+
+## Warsta łączenia
+
+### SystemController.h - Główny węzeł komunikacyjny. Jedyny stały punkt dostępu QML do logiki napisanejh w backendzie. Wystawia listy poprzez Q_PROPERTY i nasłuchuje komend wywoływanych z GUI przez Q_INVOKABLE.
+
+### PomieszczenieWrapper.h i DoniczkaWrapper.h - Tłumaczy funkcje napisane w C++ na klasy natywne Qt dba o poprawny przekszdałcanie danych w obie strony
+
+##  Mechanizm obustronnej komunikacji
 
 ### Przepływ QML -> C++ (Wyzwalanie akcji)
 1. Użytkownik inicjuje interakcję z komponentem UI (np. kliknięcie `Button` powoduje wywołanie zdarzenia `onClicked`).
@@ -39,6 +50,3 @@ W cyklu życia aplikacji (zdefiniowanym w `Main.cpp`), proces integracji przebie
 1. Metoda natywna modyfikuje zmienne wewnątrz klasy `TDoniczka`.
 2. Natychmiast po wykonaniu logiki C++, Wrapper emituje sygnał Qt: `emit wilgotnoscChanged();`.
 3. Silnik QML, nasłuchujący tego sygnału ze względu na powiązanie typu *property binding*, automatycznie odpytuje metodę `getWilgotnosc()` (zdefiniowaną w `Q_PROPERTY`) i odświeża wyrenderowane węzły graficzne (np. uaktualnia element `Text`).
-
-## Podsumowanie
-Powyższa architektura spełnia rygorystyczne normy projektowania oprogramowania inżynierskiego. Separacja intefejsu od algorytmiki znacząco ułatwia procedury testowania jednostkowego domeny, co jest kluczowe w pracy czy podczas późniejszego modelowania np. zamkniętych pętli sprzężenia zwrotnego dla elementów wykonawczych.
